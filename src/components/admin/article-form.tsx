@@ -217,6 +217,7 @@ export function ArticleForm({
 
       <div role="alert">
         {state.errorCode === 'generic' ? <p className="text-sm text-danger">{t('errorGeneric')}</p> : null}
+        {state.errorCode === 'not-found' ? <p className="text-sm text-danger">{t('errorNotFound')}</p> : null}
         {state.errorCode === 'translation-conflict' ? (
           <p className="text-sm text-danger">{t('errorTranslationConflict')}</p>
         ) : null}
@@ -224,6 +225,12 @@ export function ArticleForm({
           <p className="text-sm text-danger">{t('errorValidation')}</p>
         ) : null}
       </div>
+
+      {state.status === 'success' ? (
+        <p role="status" className="text-sm text-green-800" aria-live="polite">
+          {t('saved')}
+        </p>
+      ) : null}
 
       <div>
         <button

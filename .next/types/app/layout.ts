@@ -1,4 +1,4 @@
-// File: C:\Users\Burak\AppData\Local\Temp\avburak-search-console-redirects-4a51be9369e746a4b65f1d31eb68db14\src\app\layout.tsx
+// File: C:\Users\Burak\AppData\Local\Temp\avburak-deploy-admin-article-save-61410\src\app\layout.tsx
 import * as entry from '../../../src/app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

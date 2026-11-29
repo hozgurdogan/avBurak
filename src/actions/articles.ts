@@ -25,8 +25,8 @@ async function requireAdmin() {
 }
 
 export type ArticleFormState = {
-  status: 'idle' | 'error';
-  errorCode?: 'validation' | 'slug-taken' | 'generic' | 'translation-conflict';
+  status: 'idle' | 'error' | 'success';
+  errorCode?: 'validation' | 'slug-taken' | 'generic' | 'translation-conflict' | 'not-found';
   fieldErrors?: Partial<Record<'title' | 'slug' | 'summary' | 'contentMd', string>>;
 };
 
@@ -308,40 +308,70 @@ export async function updateArticle(
   const readMinutes = readingTimeMinutes(data.contentMd, isLocale(data.locale) ? data.locale : 'tr');
 
   try {
-    const existing = await prisma.article.findUnique({ where: { id }, select: { publishedAt: true } });
-    const now = new Date();
-    const publishedAt = data.status === 'PUBLISHED' && !existing?.publishedAt ? now : existing?.publishedAt;
+    const existing = await prisma.article.findUnique({
+      where: { id },
+      select: { publishedAt: true, categories: { select: { categoryId: true } } },
+    });
+    if (!existing) return { status: 'error', errorCode: 'not-found' };
 
-    await prisma.$transaction([
-      prisma.articleCategory.deleteMany({ where: { articleId: id } }),
-      prisma.article.update({
+    const now = new Date();
+    const publishedAt = data.status === 'PUBLISHED' && !existing.publishedAt ? now : existing.publishedAt;
+    const currentCategoryIds = existing.categories.map(({ categoryId }) => categoryId).sort();
+    const nextCategoryIds = [...data.categoryIds].sort();
+    const categoriesChanged =
+      currentCategoryIds.length !== nextCategoryIds.length ||
+      currentCategoryIds.some((categoryId, index) => categoryId !== nextCategoryIds[index]);
+    const articleData = {
+      slug: data.slug,
+      title: data.title,
+      summary: data.summary,
+      contentMd: data.contentMd,
+      status: data.status,
+      readMinutes,
+      // A first publish stamps the date; re-saving an already-published
+      // or still-draft article never moves it.
+      publishedAt,
+      updatedAt: articleModifiedAt(publishedAt ?? null, now),
+    };
+
+    if (categoriesChanged) {
+      await prisma.$transaction(async (tx) => {
+        await tx.article.update({ where: { id }, data: articleData });
+        await tx.articleCategory.deleteMany({ where: { articleId: id } });
+        if (nextCategoryIds.length > 0) {
+          await tx.articleCategory.createMany({
+            data: nextCategoryIds.map((categoryId) => ({ articleId: id, categoryId })),
+          });
+        }
+      });
+    } else {
+      // Most edits only change text. Avoid rewriting join rows or opening a
+      // multi-operation transaction when the selected categories are intact.
+      await prisma.article.update({
         where: { id },
-        data: {
-          slug: data.slug,
-          title: data.title,
-          summary: data.summary,
-          contentMd: data.contentMd,
-          status: data.status,
-          readMinutes,
-          // A first publish stamps the date; re-saving an already-published
-          // or still-draft article never moves it.
-          publishedAt,
-          updatedAt: articleModifiedAt(publishedAt ?? null, now),
-          categories: { create: data.categoryIds.map((categoryId) => ({ categoryId })) },
-        },
-      }),
-    ]);
+        data: articleData,
+      });
+    }
 
     revalidatePath('/[locale]/admin/panel/makaleler', 'page');
     revalidatePath('/[locale]/admin/panel/makaleler/[id]', 'page');
+    revalidatePath('/[locale]/makaleler', 'page');
+    revalidatePath('/[locale]/makaleler/[slug]', 'page');
+    revalidatePath('/[locale]', 'page');
+    revalidatePath('/sitemap.xml');
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return { status: 'error', errorCode: 'slug-taken', fieldErrors: { slug: 'slug_taken' } };
     }
+    console.error('[admin:updateArticle] update failed', {
+      articleId: id,
+      errorName: error instanceof Error ? error.name : 'UnknownError',
+      prismaCode: error instanceof Prisma.PrismaClientKnownRequestError ? error.code : undefined,
+    });
     return { status: 'error', errorCode: 'generic' };
   }
 
-  redirect('/admin/panel/makaleler');
+  return { status: 'success' };
 }
 
 /**
