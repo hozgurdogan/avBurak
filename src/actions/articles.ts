@@ -43,7 +43,7 @@ export type SeoArticleAppendixState = {
   alreadyPresent?: number;
 };
 
-/** Apply the three planned SEO addenda to their existing Turkish articles. */
+/** Apply the planned SEO addenda to their existing Turkish articles. */
 export async function applySeoArticleAppendices(
   _previousState: SeoArticleAppendixState,
   _formData: FormData,
@@ -69,6 +69,36 @@ export async function applySeoArticleAppendices(
         const normalizedAppendix = appendix.markdown.trim();
         if (article.contentMd.includes(normalizedAppendix)) {
           alreadyPresent += 1;
+          continue;
+        }
+        if ('replaceExistingHeading' in appendix && appendix.replaceExistingHeading) {
+          const lines = article.contentMd.split('\n');
+          const headingLine = `## ${appendix.heading}`;
+          const sectionStart = lines.findIndex((line) => line.trim() === headingLine);
+          if (sectionStart < 0) throw new Error('PARTIAL_APPENDIX_ARTICLE');
+          let sectionEnd = lines.length;
+          for (let index = sectionStart + 1; index < lines.length; index += 1) {
+            const line = lines[index];
+            if (line && /^## (?!#)/u.test(line)) {
+              sectionEnd = index;
+              break;
+            }
+          }
+          const currentSection = lines.slice(sectionStart, sectionEnd).join('\n').trim();
+          if (currentSection === normalizedAppendix) {
+            alreadyPresent += 1;
+            continue;
+          }
+          const replacement = [
+            ...lines.slice(0, sectionStart),
+            normalizedAppendix,
+            ...lines.slice(sectionEnd),
+          ].join('\n').trimEnd();
+          pending.push({
+            id: article.id,
+            contentMd: `${replacement}\n`,
+            publishedAt: article.publishedAt,
+          });
           continue;
         }
         if (article.contentMd.includes(appendix.heading)) {

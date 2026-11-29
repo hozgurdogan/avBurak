@@ -301,18 +301,27 @@ export function Calculator({ slug }: { slug: string }) {
               page has not caught up yet. */}
           {tool.usesParameters && tool.usesParameters.length > 0 ? (
             <dl className="mt-6 flex flex-col gap-3 border-t border-rule pt-6">
-              {tool.usesParameters.map((key) => (
-                <div key={key} className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <dt className="text-sm text-ink-faint">{t(`parameters.${key}`)}</dt>
-                  <dd className="text-sm text-ink-muted" dir="ltr">
-                    {key === 'stampDutyRate'
-                      ? format.percent(parameters[key].value)
-                      : format.money(parameters[key].value)}
-                    {' · '}
-                    {format.date(new Date(`${parameters[key].asOf}T00:00:00Z`))}
-                  </dd>
-                </div>
-              ))}
+              {tool.usesParameters.map((key) => {
+                const used = (result?.ok ? result.usedParameters?.[key] : undefined) ?? parameters[key];
+                return (
+                  <div key={key} className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <dt className="text-sm text-ink-faint">{t(`parameters.${key}`)}</dt>
+                    <dd className="text-sm text-ink-muted" dir="ltr">
+                      {key === 'stampDutyRate'
+                        ? format.percent(used.value)
+                        : format.money(used.value)}
+                      {' · '}
+                      {format.date(new Date(`${used.asOf}T00:00:00Z`))}
+                      {' · '}
+                      <a href={used.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+                        {t('form.parameterSource')}
+                      </a>
+                      {' · '}
+                      {t('form.parameterCheckedAt', { date: format.date(new Date(`${used.checkedAt}T00:00:00Z`)) })}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           ) : null}
 

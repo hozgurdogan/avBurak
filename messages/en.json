@@ -30,21 +30,21 @@
     "meta": {
       "title": "Burak Uğur Öztürk, Attorney at Law",
       "homeTitle": "Burak Uğur Öztürk, Attorney at Law | Legal Advice and Litigation",
-      "description": "Esenyurt-based legal practice: labour, enforcement, divorce and family, tenancy, inheritance and corporate law in Turkish, English and Arabic."
+      "description": "Esenyurt-based legal practice in Turkish and English; Arabic communication may be supported by an interpreter."
     },
     "hero": {
       "label": "Esenyurt · Büyükçekmece · Beylikdüzü · Mimaroba",
       "title": "Burak Uğur Öztürk, Attorney at Law",
       "registrationLabel": "Admission",
       "languagesLabel": "Working Languages",
-      "languages": "Turkish · English · Arabic",
+      "languages": "Turkish · English · Arabic interpreter support",
       "focusLabel": "Practice Focus",
       "focus": "Lawyer in Esenyurt: employment, enforcement and family law",
       "regionsLabel": "Areas Served",
       "lead": "Our Esenyurt-based law office is active in labour law, enforcement and bankruptcy law, family and divorce law, tenancy law, inheritance law, consumer law, expropriation, compensation law, administrative law and corporate law.",
       "contact": "Contact",
       "appointment": "Request an appointment",
-      "leadSecondary": "We provide our clients, in Turkish, English and Arabic, with meticulous, transparent and solution-focused legal services centred on protecting their rights and interests, covering legal consultancy, dispute resolution and the conduct of litigation."
+      "leadSecondary": "We provide meticulous, transparent and solution-focused legal services in Turkish and English. Arabic communication may be supported by an interpreter."
     },
     "practice": {
       "label": "Practice Areas",
@@ -210,7 +210,7 @@
       "h1": "Esenyurt · Attorney Burak Uğur Öztürk",
       "summary": "Legal advice and litigation in Esenyurt for employment, enforcement, family, tenancy and inheritance disputes. Attorney Burak Uğur Öztürk.",
       "body": [
-        "Employment, enforcement, family, tenancy, inheritance and corporate matters concerning Esenyurt are assessed through the available documents, the parties’ requests and possible legal routes. Meetings can be held in Turkish, English or Arabic."
+        "Employment, enforcement, family, tenancy, inheritance and corporate matters concerning Esenyurt are assessed through the available documents, the parties’ requests and possible legal routes. Meetings can be held in Turkish and English; Arabic communication may be supported by an interpreter."
       ],
       "relatedAreas": [
         "is-hukuku",
@@ -620,15 +620,15 @@
   "profilePage": {
     "meta": {
       "title": "Profile",
-      "description": "Burak Uğur Öztürk, Attorney at Law — admitted to the Istanbul Bar Association. Working languages: Turkish, English and Arabic."
+      "description": "Burak Uğur Öztürk, Attorney at Law — admitted to the Istanbul Bar Association. Meetings are available in Turkish and English; Arabic communication may be supported by an interpreter."
     },
     "label": "Profile",
     "title": "Burak Uğur Öztürk, Attorney at Law",
-    "intro": "Burak Uğur Öztürk practises independently, admitted to the Istanbul Bar Association. The working languages are Turkish, English and Arabic, allowing direct communication with foreign investors and multinational parties.",
+    "intro": "Burak Uğur Öztürk practises independently and is admitted to the Istanbul Bar Association. Meetings are available in Turkish and English; Arabic communication may be supported by an interpreter.",
     "portraitAlt": "Burak Uğur Öztürk, Attorney at Law",
     "admissionLabel": "Bar Admission",
     "languagesLabel": "Working Languages",
-    "languages": "Turkish, English, Arabic",
+    "languages": "Turkish, English · Arabic interpreter support",
     "approachTitle": "Approach",
     "approachBody": [
       "Every matter begins with a review of the applicable legislation and current case law. The assessment shared with the client sets out the available options, the risks attached to each, and the likely timeframes, in plain terms.",
@@ -661,7 +661,7 @@
     "tocLabel": "Contents",
     "relatedLabel": "Related Articles",
     "authorLabel": "Author",
-    "authorDescription": "Istanbul Bar Association · Registration no. 84442 · Working languages: Turkish, English and Arabic.",
+    "authorDescription": "Istanbul Bar Association · Registration no. 84442 · Meetings are available in Turkish and English; Arabic communication may be supported by an interpreter.",
     "sourcesLabel": "Official legislation sources (Turkish)",
     "regionsLabel": "Related regional guides",
     "contactTitle": "Request a consultation",
@@ -690,6 +690,8 @@
       "reset": "Clear",
       "idle": "Fill in the fields and press Calculate. What you type stays in your browser.",
       "parametersUnverified": "The statutory figures used by this tool have not yet been checked against the current period. Confirm them against the official amounts before relying on the result.",
+      "parameterSource": "Official source",
+      "parameterCheckedAt": "Checked: {date}",
       "privacyNote": "What you enter is processed in your browser only; no data is stored or sent."
     },
     "parameters": {
@@ -702,6 +704,7 @@
       "invalidAmount": "The amount or number entered is not valid.",
       "endBeforeStart": "The end date must fall after the start date.",
       "serviceTooShort": "Severance pay requires at least one full year of service.",
+      "severanceCeilingUnavailable": "No verified severance ceiling is available for the selected termination date. This calculator currently covers 2016–2026 only.",
       "leaveNotYetAccrued": "Annual paid leave requires at least one full year of service.",
       "invalidContractHours": "Contractual weekly hours must be between 1 and 45.",
       "noOvertime": "The hours entered do not exceed the contractual working week, so no overtime arises.",
@@ -1111,8 +1114,8 @@
       "categorySetupSuccess": "Three categories are ready; {count} articles were assigned.",
       "categorySetupMissing": "The expected articles were not found; no changes were made.",
       "categorySetupError": "The category update could not be completed. Please try again.",
-      "appendixSetupHelp": "Adds the addenda and source links from the revised SEO plan to three existing articles. Running it again will not duplicate them.",
-      "appendixSetupButton": "Apply the three article addenda",
+      "appendixSetupHelp": "Adds prepared sections and source links from the SEO plan to existing articles. Running it again will not duplicate them.",
+      "appendixSetupButton": "Apply article addenda",
       "appendixSetupPending": "Updating articles…",
       "appendixSetupSuccess": "Updated {updated} articles; the addendum was already present in {present}.",
       "appendixSetupMissing": "A target article could not be found; no changes were made.",

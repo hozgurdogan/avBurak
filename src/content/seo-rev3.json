@@ -307,5 +307,37 @@
       "6325"
     ],
     "sourceCheckedAt": "2026-11-07"
+  },
+  {
+    "id": 10,
+    "wave": 4,
+    "order": 10,
+    "slug": "maluliyet-orani-ve-tazminat-hesaplama",
+    "title": "Maluliyet oranı nasıl belirlenir ve tazminatı nasıl etkiler",
+    "metaTitle": "Maluliyet Oranı ve Tazminat Hesabı | Av. Burak Uğur Öztürk",
+    "metaDescription": "Maluliyet oranı nasıl belirlenir? Sağlık raporu, sürekli iş göremezlik ve tazminat hesabında gerekli belgeleri ve dikkat edilecek noktaları öğrenin.",
+    "category": "is-hukuku",
+    "regions": ["esenyurt", "buyukcekmece", "beylikduzu"],
+    "checklist": "is",
+    "documents": ["Kaza veya hastalık tarihini gösteren kayıtlar", "Epikriz, ameliyat ve görüntüleme belgeleri", "Sağlık kurulu raporlarının tamamı", "SGK yazışmaları ve kararlar", "Bordrolar ve banka kayıtları", "İşin niteliğini ve çalışma koşullarını gösteren belgeler", "Varsa kusur veya bilirkişi raporu ve tebligatlar"],
+    "related": ["is-kazasi-tazminat-davasi", "maasim-odenmiyor-hakli-fesih"],
+    "lawNumbers": ["5510", "7036"],
+    "sourceCheckedAt": "2026-11-29"
+  },
+  {
+    "id": 11,
+    "wave": 4,
+    "order": 11,
+    "slug": "is-davalarinda-arabuluculuk-suresi",
+    "title": "İş davalarında arabuluculuk ne kadar sürer",
+    "metaTitle": "İş Davalarında Arabuluculuk Süresi | Av. Burak Uğur Öztürk",
+    "metaDescription": "İş davalarında arabuluculuk ne kadar sürer? Başvuru, görüşme ve dava sürelerinin farkını, gerekli belgeleri ve anlaşma sonrası adımları öğrenin.",
+    "category": "is-hukuku",
+    "regions": ["esenyurt", "buyukcekmece", "beylikduzu"],
+    "checklist": "is",
+    "documents": ["İş sözleşmesi", "Fesih bildirimi ve tebliğ kaydı", "SGK hizmet dökümü", "Bordrolar ve banka kayıtları", "Çalışma saatlerini gösteren kayıtlar", "Talepleri ve dönemleri gösteren çizelge"],
+    "related": ["ise-iade-davasi-basvuru-suresi-ve-arabuluculuk", "kidem-tazminati-hangi-hallerde-alinir", "maasim-odenmiyor-hakli-fesih"],
+    "lawNumbers": ["4857", "7036", "6325"],
+    "sourceCheckedAt": "2026-11-29"
   }
 ]

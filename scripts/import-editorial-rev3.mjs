@@ -12,6 +12,16 @@ export function loadEditorialRelease() {
 }
 const minutes = (text) => Math.max(1, Math.ceil(text.split(/\s+/u).length / 200));
 const normalize = (text) => text.toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+function replaceHeadingSection(content, appendix) {
+  const lines = content.split('\n');
+  const start = lines.findIndex((line) => line.trim() === `## ${appendix.heading}`);
+  if (start < 0) throw new Error(`Section not found in ${appendix.slug}.`);
+  let end = lines.length;
+  for (let index = start + 1; index < lines.length; index += 1) {
+    if (/^## (?!#)/u.test(lines[index])) { end = index; break; }
+  }
+  return [...lines.slice(0, start), appendix.markdown.trim(), ...lines.slice(end)].join('\n').trimEnd() + '\n';
+}
 
 /** Never reseed users, overwrite CMS edits, reset dates or invent translations. */
 export async function importEditorialRelease(db, { apply = false, publishIds = [], now = new Date(), release = loadEditorialRelease() } = {}) {
@@ -28,10 +38,13 @@ export async function importEditorialRelease(db, { apply = false, publishIds = [
     publish: publishIds.includes(article.id),
   })), appendices: release.appendices.map((appendix) => {
     const existing = current.find((article) => article.slug === appendix.slug);
-    return { slug: appendix.slug, action: !existing ? 'missing-article' : normalize(existing.contentMd).includes(normalize(appendix.heading)) ? 'already-present' : 'append-section' };
+    if (!existing) return { slug: appendix.slug, action: 'missing-article' };
+    if (normalize(existing.contentMd).includes(normalize(appendix.markdown))) return { slug: appendix.slug, action: 'already-present' };
+    if (appendix.replaceExistingHeading) return { slug: appendix.slug, action: normalize(existing.contentMd).includes(normalize(appendix.heading)) ? 'replace-section' : 'missing-section' };
+    return { slug: appendix.slug, action: normalize(existing.contentMd).includes(normalize(appendix.heading)) ? 'already-present' : 'append-section' };
   }) };
   if (!apply) return result;
-  if (result.appendices.some((item) => item.action === 'missing-article')) throw new Error('An existing article is missing; no changes applied. Run without --apply to inspect.');
+  if (result.appendices.some((item) => item.action === 'missing-article' || item.action === 'missing-section')) throw new Error('An existing article or section is missing; no changes applied. Run without --apply to inspect.');
   const author = await db.user.findFirst({ where: { role: 'ADMIN' }, orderBy: { createdAt: 'asc' }, select: { id: true } });
   if (!author) throw new Error('No existing administrator author found; no users will be created.');
   await db.$transaction(async (tx) => {
@@ -62,9 +75,12 @@ export async function importEditorialRelease(db, { apply = false, publishIds = [
       }
     }
     for (const appendix of release.appendices) {
-      if (result.appendices.find((item) => item.slug === appendix.slug).action !== 'append-section') continue;
+      const action = result.appendices.find((item) => item.slug === appendix.slug).action;
+      if (action !== 'append-section' && action !== 'replace-section') continue;
       const existing = current.find((article) => article.slug === appendix.slug);
-      const contentMd = `${existing.contentMd.trim()}\n\n${appendix.markdown}\n`;
+      const contentMd = action === 'replace-section'
+        ? replaceHeadingSection(existing.contentMd, appendix)
+        : `${existing.contentMd.trim()}\n\n${appendix.markdown}\n`;
       // Abort the transaction rather than overwrite an edit made during import.
       const changed = await tx.article.updateMany({ where: { id: existing.id, updatedAt: existing.updatedAt }, data: { contentMd, readMinutes: minutes(contentMd) } });
       if (changed.count !== 1) throw new Error(`Concurrent edit detected for ${appendix.slug}; retry after reviewing the draft.`);

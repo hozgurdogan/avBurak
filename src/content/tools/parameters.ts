@@ -30,6 +30,9 @@ export type DatedAmount = {
   asOf: string;
   /** Where to confirm it. */
   source: string;
+  sourceUrl: string;
+  /** Date the source and value were last checked. */
+  checkedAt: string;
 };
 
 export const parameters = {
@@ -40,9 +43,11 @@ export const parameters = {
    * SOURCE: Hazine ve Maliye Bakanlığı, Kamu Mali Yönetimi Genel Tebliği.
    */
   severanceCeilingPerYear: {
-    value: 53919.68,
-    asOf: '2025-07-01',
-    source: 'Hazine ve Maliye Bakanlığı - Mali ve Sosyal Haklara İlişkin Genelge',
+    value: 73729.87,
+    asOf: '2026-07-01',
+    source: 'Çalışma ve Sosyal Güvenlik Bakanlığı - Kıdem Tazminatı Tavanı',
+    sourceUrl: 'https://www.csgb.gov.tr/yayinlar/calisma-hayati-istatistikleri-e-bulteni/eylul-2026/ucret-ve-sendikal-istatistikler.html',
+    checkedAt: '2026-11-29',
   } satisfies DatedAmount,
 
   /**
@@ -51,9 +56,11 @@ export const parameters = {
    * SOURCE: Asgari Ücret Tespit Komisyonu kararı, Resmî Gazete.
    */
   minimumWageGrossMonthly: {
-    value: 26005.5,
-    asOf: '2025-01-01',
-    source: 'Asgari Ücret Tespit Komisyonu Kararı',
+    value: 33030,
+    asOf: '2026-01-01',
+    source: 'Çalışma ve Sosyal Güvenlik Bakanlığı - 2026 Asgari Ücret',
+    sourceUrl: 'https://www.csgb.gov.tr/poco-pages/asgari-ucret/',
+    checkedAt: '2026-11-29',
   } satisfies DatedAmount,
 
   /**
@@ -64,9 +71,37 @@ export const parameters = {
   stampDutyRate: {
     value: 0.00759,
     asOf: '2021-01-01',
-    source: '488 sayılı Damga Vergisi Kanunu',
+    source: 'Gelir İdaresi Başkanlığı - Damga Vergisi Kanunu Genel Tebliği Seri No: 71',
+    sourceUrl: 'https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=MEVZUAT_TEBLIGLER%2FUNIVERSAL%2F2025%2F488_Teblig71.pdf',
+    checkedAt: '2026-11-29',
   } satisfies DatedAmount,
 } as const;
+
+/** Official severance ceilings by termination-date validity period. */
+export const severanceCeilingPeriods = [
+  { asOf: '2016-01-01', through: '2016-06-30', value: 4092.53, checkedAt: '2026-11-29' },
+  { asOf: '2016-07-01', through: '2016-12-31', value: 4297.21, checkedAt: '2026-11-29' },
+  { asOf: '2017-01-01', through: '2017-06-30', value: 4426.16, checkedAt: '2026-11-29' },
+  { asOf: '2017-07-01', through: '2017-12-31', value: 4732.48, checkedAt: '2026-11-29' },
+  { asOf: '2018-01-01', through: '2018-06-30', value: 5001.76, checkedAt: '2026-11-29' },
+  { asOf: '2018-07-01', through: '2018-12-31', value: 5434.42, checkedAt: '2026-11-29' },
+  { asOf: '2019-01-01', through: '2019-06-30', value: 6017.60, checkedAt: '2026-11-29' },
+  { asOf: '2019-07-01', through: '2019-12-31', value: 6379.86, checkedAt: '2026-11-29' },
+  { asOf: '2020-01-01', through: '2020-06-30', value: 6730.15, checkedAt: '2026-11-29' },
+  { asOf: '2020-07-01', through: '2020-12-31', value: 7117.17, checkedAt: '2026-11-29' },
+  { asOf: '2021-01-01', through: '2021-06-30', value: 7638.96, checkedAt: '2026-11-29' },
+  { asOf: '2021-07-01', through: '2021-12-31', value: 8284.51, checkedAt: '2026-11-29' },
+  { asOf: '2022-01-01', through: '2022-06-30', value: 10848.59, checkedAt: '2026-11-29' },
+  { asOf: '2022-07-01', through: '2022-12-31', value: 15371.40, checkedAt: '2026-11-29' },
+  { asOf: '2023-01-01', through: '2023-06-30', value: 19982.83, checkedAt: '2026-11-29' },
+  { asOf: '2023-07-01', through: '2023-12-31', value: 23489.83, checkedAt: '2026-11-29' },
+  { asOf: '2024-01-01', through: '2024-06-30', value: 35058.58, checkedAt: '2026-11-29' },
+  { asOf: '2024-07-01', through: '2024-12-31', value: 41828.42, checkedAt: '2026-11-29' },
+  { asOf: '2025-01-01', through: '2025-06-30', value: 46655.43, checkedAt: '2026-11-29' },
+  { asOf: '2025-07-01', through: '2025-12-31', value: 53919.68, checkedAt: '2026-11-29' },
+  { asOf: '2026-01-01', through: '2026-06-30', value: 64948.77, checkedAt: '2026-11-29' },
+  { asOf: '2026-07-01', through: '2026-12-31', value: 73729.87, checkedAt: '2026-11-29' },
+] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Statutory constants - set by primary legislation, not by periodic decree.   */

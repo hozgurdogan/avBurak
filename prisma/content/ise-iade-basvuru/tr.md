@@ -21,7 +21,9 @@ Arabuluculuk başvurusu Adalet Bakanlığı Arabuluculuk Daire Başkanlığı'n�
 
 ## Görevli mahkeme ve olası sonuçlar
 
-Arabuluculukta anlaşma sağlanamazsa açılacak dava iş mahkemesinde görülür. Mahkeme feshin geçersizliğine karar verirse işveren, kararın kesinleşmesinden itibaren işçiyi bir ay içinde işe başlatmakla ya da işe başlatmama tazminatı ödemekle yükümlü olur; ayrıca işçiye boşta geçen süre için en çok dört aya kadar ücret ve diğer hakları ödenir. Davanın sonucu her dosyanın somut delillerine göre değişir; bu yazı hiçbir sonucu garanti etmez.
+Arabuluculukta anlaşma sağlanamazsa açılacak dava iş mahkemesinde görülür. Mahkeme feshin geçersizliğine karar verirse işçi, kesinleşen kararın kendisine tebliğinden itibaren on işgünü içinde işe başlamak için işverene başvurmalıdır. İşverenin işe başlatmaya ilişkin bir aylık süresi, işçinin bu başvurusu üzerine değerlendirilir. Kararın kesinleşme, tebliğ ve işverene başvuru tarihleri ayrı ayrı kaydedilmelidir.
+
+İşçi süresinde başvurmazsa fesih geçerli sayılır ve bunun hukuki sonuçları doğar. Süresinde ve samimi başvuru yapılmasına rağmen işe başlatılmama hâlinde, karar ve somut koşullar doğrultusunda işe başlatmama tazminatı ile boşta geçen süreye ilişkin haklar değerlendirilir. Başvurunun yapıldığını ve işverene ulaştığını gösteren belgeler saklanmalıdır. Davanın sonucu her dosyanın somut delillerine göre değişir; bu yazı hiçbir sonucu garanti etmez.
 
 ## İlgili hesaplama aracı
 

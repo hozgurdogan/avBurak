@@ -30,21 +30,21 @@
     "meta": {
       "title": "Esenyurt Avukat | Av. Burak Uğur Öztürk",
       "homeTitle": "Esenyurt Avukat | Av. Burak Uğur Öztürk",
-      "description": "Esenyurt merkezli; iş, icra, boşanma ve aile, kira, miras ve şirketler hukukunda Türkçe, İngilizce ve Arapça hukuki danışmanlık ve dava takibi."
+      "description": "Esenyurt merkezli; iş, icra, boşanma ve aile, kira, miras ve şirketler hukukunda Türkçe ve İngilizce hukuki danışmanlık ve dava takibi. Arapça iletişimde tercüman desteği sağlanabilir."
     },
     "hero": {
       "label": "Esenyurt · Büyükçekmece · Beylikdüzü · Mimaroba",
       "title": "Av. Burak Uğur Öztürk",
       "registrationLabel": "Kayıt",
       "languagesLabel": "Çalışma Dilleri",
-      "languages": "Türkçe · İngilizce · Arapça",
+      "languages": "Türkçe · İngilizce · Arapça tercüman desteği",
       "focusLabel": "Çalışma Alanları",
       "focus": "Esenyurt’ta iş, icra, boşanma ve aile hukuku",
       "regionsLabel": "Hizmet Bölgeleri",
       "lead": "Esenyurt merkezli hukuk büromuz; iş hukuku, icra ve iflas hukuku, aile ve boşanma hukuku, kira hukuku, miras hukuku, tüketici hukuku, kamulaştırma, tazminat hukuku, idare hukuku ve şirketler hukuku alanlarında faaliyet göstermektedir.",
       "contact": "İletişim",
       "appointment": "Randevu talebi",
-      "leadSecondary": "Müvekkillerimize Türkçe, İngilizce ve Arapça dillerinde; hukuki danışmanlık, uyuşmazlıkların çözümü ve dava süreçlerinin takibi konularında, hak ve menfaatlerin korunmasını esas alan, titiz, şeffaf ve çözüm odaklı bir hukuki hizmet sunmaktayız."
+      "leadSecondary": "Müvekkillerimize Türkçe ve İngilizce hukuki danışmanlık, uyuşmazlıkların çözümü ve dava süreçlerinin takibi konularında; Arapça iletişimde ise tercüman desteğiyle, hak ve menfaatlerin korunmasını esas alan titiz, şeffaf ve çözüm odaklı hizmet sunmaktayız."
     },
     "practice": {
       "label": "Çalışma Alanları",
@@ -76,7 +76,7 @@
       "name": "İş Hukuku",
       "summary": "İşe iade ve fesih uyuşmazlıkları, kıdem ve ihbar tazminatı, fazla mesai ve izin alacakları, iş kazası ve meslek hastalığından doğan tazminat talepleri.",
       "body": [
-        "İş sözleşmesinin feshine ilişkin uyuşmazlıklarda işçi ve işveren tarafında dava ve arabuluculuk süreçlerinin yürütülmesi, kıdem ve ihbar tazminatı ile fazla mesai, yıllık izin ve diğer işçilik alacaklarının hesaplanması ve takibi bu alanın kapsamındadır.",
+        "İş sözleşmesinin feshine ilişkin uyuşmazlıklarda işçi ve işveren tarafında dava ve arabuluculuk süreçlerinin yürütülmesi, kıdem ve ihbar tazminatı ile fazla mesai, yıllık izin ve diğer işçilik alacaklarının hesaplanması ve takibi bu alanın kapsamındadır. İlk değerlendirmede iş sözleşmesi, SGK hizmet dökümü, bordrolar, banka ödemeleri ve varsa fesih bildirimi birlikte incelenir.",
         "İş kazası ve meslek hastalığından doğan maddi ve manevi tazminat talepleri, işe iade davaları ve toplu işçi çıkarma süreçlerinde de destek sağlanmaktadır.",
         "İşçi tarafında iş sözleşmesinin haksız feshi iddiasıyla işe iade talebi için, fesih bildiriminin tebliğinden itibaren kanunda öngörülen süre içinde arabuluculuğa başvurulması zorunludur; arabuluculukta anlaşma sağlanamaması hâlinde dava süreci işletilir. İşveren tarafında ise savunma alma, tutanak düzenleme ve fesih bildirimi gibi usul şartlarına uyulmasına özen gösterilmesi gerekir.",
         "Fazla mesai, yıllık izin ve diğer işçilik alacaklarının ispatında yazılı belgeler, tanık beyanları ve işyeri kayıtları belirleyicidir; alacak miktarının önceden değerlendirilmesi için sitedeki kıdem tazminatı, yıllık izin, fazla mesai ve işsizlik maaşı hesaplama araçlarından yararlanılabilir."
@@ -210,7 +210,7 @@
       "h1": "Esenyurt Avukat Av. Burak Uğur Öztürk",
       "summary": "Esenyurt'ta iş, icra, boşanma, kira ve miras uyuşmazlıklarında hukuki danışmanlık ve dava takibi. Av. Burak Uğur Öztürk.",
       "body": [
-        "Esenyurt'ta iş, icra, boşanma ve aile, kira, miras ve şirketler hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti sunulmaktadır. Her dosya; mevcut belgeler, tarafların talepleri, uygulanacak kurallar ve olası hukuki yollar birlikte değerlendirilerek ele alınır. Görüşmeler Türkçe, İngilizce ve Arapça yapılabilir."
+        "Esenyurt'ta iş, icra, boşanma ve aile, kira, miras ve şirketler hukuku alanlarında hukuki danışmanlık ve dava takibi hizmeti sunulmaktadır. Her dosya; mevcut belgeler, tarafların talepleri, uygulanacak kurallar ve olası hukuki yollar birlikte değerlendirilerek ele alınır. Görüşmeler Türkçe ve İngilizce yapılabilir; Arapça iletişimde tercüman desteği sağlanabilir."
       ],
       "relatedAreas": [
         "is-hukuku",
@@ -624,15 +624,15 @@
   "profilePage": {
     "meta": {
       "title": "Profil",
-      "description": "Av. Burak Uğur Öztürk — İstanbul Barosu'na kayıtlı avukat. Çalışma dilleri Türkçe, İngilizce ve Arapça."
+      "description": "Av. Burak Uğur Öztürk — İstanbul Barosu'na kayıtlı avukat. Görüşmeler Türkçe ve İngilizce yapılabilir; Arapça iletişimde tercüman desteği sağlanabilir."
     },
     "label": "Profil",
     "title": "Av. Burak Uğur Öztürk",
-    "intro": "Av. Burak Uğur Öztürk, İstanbul Barosu'na kayıtlı olarak bağımsız avukat sıfatıyla faaliyet göstermektedir. Çalışma dilleri Türkçe, İngilizce ve Arapçadır; bu sayede yabancı yatırımcılar ve çok uluslu taraflarla doğrudan iletişim kurulabilmektedir.",
+    "intro": "Av. Burak Uğur Öztürk, İstanbul Barosu'na kayıtlı olarak bağımsız avukat sıfatıyla faaliyet göstermektedir. Görüşmeler Türkçe ve İngilizce yapılabilir; Arapça iletişimde tercüman desteği sağlanabilir.",
     "portraitAlt": "Av. Burak Uğur Öztürk",
     "admissionLabel": "Baro Kaydı",
     "languagesLabel": "Çalışma Dilleri",
-    "languages": "Türkçe, İngilizce, Arapça",
+    "languages": "Türkçe, İngilizce · Arapça iletişimde tercüman desteği",
     "approachTitle": "Çalışma Yaklaşımı",
     "approachBody": [
       "Her dosya, ilgili mevzuatın ve güncel yargı uygulamasının incelenmesiyle başlar. Müvekkile aktarılan değerlendirme; mevcut seçenekleri, bu seçeneklere bağlı riskleri ve olası süreleri açıkça ortaya koyacak şekilde hazırlanır.",
@@ -665,7 +665,7 @@
     "tocLabel": "İçindekiler",
     "relatedLabel": "İlgili Makaleler",
     "authorLabel": "Yazar",
-    "authorDescription": "İstanbul Barosu · Sicil No: 84442 · Çalışma dilleri: Türkçe, İngilizce ve Arapça.",
+    "authorDescription": "İstanbul Barosu · Sicil No: 84442 · Görüşmeler Türkçe ve İngilizce yapılabilir; Arapça iletişimde tercüman desteği sağlanabilir.",
     "sourcesLabel": "Resmî mevzuat kaynakları",
     "regionsLabel": "İlgili bölge rehberleri",
     "contactTitle": "Görüşme talebi",
@@ -694,6 +694,8 @@
       "reset": "Temizle",
       "idle": "Alanları doldurup Hesapla düğmesine basın. Girdiğiniz bilgiler tarayıcınızdan çıkmaz.",
       "parametersUnverified": "Bu araçta kullanılan yasal parametreler henüz güncellik denetiminden geçmemiştir. Sonucu esas almadan önce ilgili dönemin resmî tutarlarıyla karşılaştırın.",
+      "parameterSource": "Resmî kaynak",
+      "parameterCheckedAt": "Kontrol: {date}",
       "privacyNote": "Girdiğiniz bilgiler yalnızca tarayıcınızda işlenir; hiçbir veri kaydedilmez veya gönderilmez."
     },
     "parameters": {
@@ -706,6 +708,7 @@
       "invalidAmount": "Girilen tutar veya sayı geçerli değil.",
       "endBeforeStart": "Bitiş tarihi başlangıç tarihinden sonra olmalıdır.",
       "serviceTooShort": "Kıdem tazminatına hak kazanmak için en az bir yıllık hizmet süresi gerekir.",
+      "severanceCeilingUnavailable": "Seçilen ayrılış tarihi için doğrulanmış kıdem tazminatı tavanı bulunmuyor. Tarih aralığı 2016–2026 dışındaysa bu araç hesaplama yapamaz.",
       "leaveNotYetAccrued": "Yıllık ücretli izne hak kazanmak için en az bir yıllık hizmet süresi gerekir.",
       "invalidContractHours": "Sözleşmedeki haftalık çalışma süresi 1 ile 45 saat arasında olmalıdır.",
       "noOvertime": "Girilen çalışma süresi, sözleşmedeki süreyi aşmıyor. Fazla çalışma ücreti doğmaz.",
@@ -1115,8 +1118,8 @@
       "categorySetupSuccess": "Üç kategori hazırlandı; {count} makale doğru kategoriye taşındı.",
       "categorySetupMissing": "Beklenen makaleler bulunamadı; hiçbir değişiklik yapılmadı.",
       "categorySetupError": "Kategori güncellemesi tamamlanamadı. Lütfen yeniden deneyin.",
-      "appendixSetupHelp": "Revize SEO planındaki üç mevcut makaleye ek bölümleri ve kaynak bağlantılarını ekler; tekrar çalıştırıldığında aynı bölümleri çoğaltmaz.",
-      "appendixSetupButton": "Üç makalenin ek bölümlerini uygula",
+      "appendixSetupHelp": "SEO planındaki mevcut makalelere hazırlanan ek bölümleri ve kaynak bağlantılarını ekler; tekrar çalıştırıldığında aynı bölümleri çoğaltmaz.",
+      "appendixSetupButton": "Makale ek bölümlerini uygula",
       "appendixSetupPending": "Makaleler güncelleniyor…",
       "appendixSetupSuccess": "{updated} makale güncellendi; {present} makalede ek zaten vardı.",
       "appendixSetupMissing": "Hedef makalelerden biri bulunamadı; hiçbir değişiklik yapılmadı.",

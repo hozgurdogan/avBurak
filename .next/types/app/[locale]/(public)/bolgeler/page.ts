@@ -1,4 +1,4 @@
-// File: C:\Users\Burak\AppData\Local\Temp\avburak-search-console-redirects-4a51be9369e746a4b65f1d31eb68db14\src\app\[locale]\(public)\bolgeler\page.tsx
+// File: C:\Users\Burak\AppData\Local\Temp\avburak-build-20261129\src\app\[locale]\(public)\bolgeler\page.tsx
 import * as entry from '../../../../../../src/app/[locale]/(public)/bolgeler/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

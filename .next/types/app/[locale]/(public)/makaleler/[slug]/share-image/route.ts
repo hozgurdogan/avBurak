@@ -1,4 +1,4 @@
-// File: C:\Users\Burak\AppData\Local\Temp\avburak-search-console-redirects-4a51be9369e746a4b65f1d31eb68db14\src\app\[locale]\(public)\makaleler\[slug]\share-image\route.tsx
+// File: C:\Users\Burak\AppData\Local\Temp\avburak-build-20261129\src\app\[locale]\(public)\makaleler\[slug]\share-image\route.tsx
 import * as entry from '../../../../../../../../src/app/[locale]/(public)/makaleler/[slug]/share-image/route.js'
 import type { NextRequest } from 'next/server.js'
 

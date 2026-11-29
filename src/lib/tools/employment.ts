@@ -4,6 +4,7 @@ import {
   EXTRA_TIME_UPLIFT,
   MONTHLY_WORK_HOURS,
   OVERTIME_UPLIFT,
+  severanceCeilingPeriods,
   UNEMPLOYMENT,
   WEEKLY_NORMAL_HOURS,
   parameters,
@@ -43,7 +44,12 @@ export const severanceTool: ToolDefinition = {
 
     // The ceiling caps the 30-day payment per completed year, not the wage
     // itself - an employee over the ceiling is paid the ceiling per year.
-    const ceiling = parameters.severanceCeilingPerYear.value;
+    const endDate = end.toISOString().slice(0, 10);
+    const ceilingPeriod = severanceCeilingPeriods.find(
+      (period) => endDate >= period.asOf && endDate <= period.through,
+    );
+    if (!ceilingPeriod) return { ok: false, errorId: 'severanceCeilingUnavailable' };
+    const ceiling = ceilingPeriod.value;
     const base = Math.min(dressedMonthly, ceiling);
     const cappedByCeiling = dressedMonthly > ceiling;
 
@@ -65,6 +71,15 @@ export const severanceTool: ToolDefinition = {
         { id: 'stampDuty', value: format.money(stampDuty) },
         { id: 'net', value: format.money(net), emphasis: true },
       ],
+      usedParameters: {
+        severanceCeilingPerYear: {
+          value: ceilingPeriod.value,
+          asOf: ceilingPeriod.asOf,
+          source: parameters.severanceCeilingPerYear.source,
+          sourceUrl: parameters.severanceCeilingPerYear.sourceUrl,
+          checkedAt: ceilingPeriod.checkedAt,
+        },
+      },
       noteIds: cappedByCeiling ? ['ceilingApplied', 'incomeTaxExempt'] : ['incomeTaxExempt'],
     };
   },

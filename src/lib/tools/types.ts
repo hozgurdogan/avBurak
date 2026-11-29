@@ -41,7 +41,12 @@ export type ResultRow = {
 };
 
 export type ToolResult =
-  | { ok: true; rows: ResultRow[]; noteIds?: readonly string[] }
+  | {
+      ok: true;
+      rows: ResultRow[];
+      noteIds?: readonly string[];
+      usedParameters?: Partial<Record<'severanceCeilingPerYear' | 'minimumWageGrossMonthly' | 'stampDutyRate', { value: number; asOf: string; source: string; sourceUrl: string; checkedAt: string }>>;
+    }
   /** `errorId` resolves under `tools.errors.<id>` - shared across all tools. */
   | { ok: false; errorId: string };
 
