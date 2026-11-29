@@ -48,15 +48,17 @@ export default async function AdminAnalyticsPage({ searchParams }: PageProps) {
   const { gun } = await searchParams;
   const days = parseDays(gun);
 
-  const [t, summary, dailyVisitorCounts, dailyPageViewCounts, localeBreakdown, topPages, conversions] = await Promise.all([
-    getTranslations('admin.analytics'),
-    getAnalyticsSummary(),
-    getDailyVisitorCounts(days),
-    getDailyPageViewCounts(days),
-    getLocaleBreakdown(days),
-    getTopPages(days, 10),
-    getConversionCounts(days),
-  ]);
+  const t = await getTranslations('admin.analytics');
+
+  // The shared cPanel host has a tight process budget. Keep the dashboard's
+  // database work sequential so one analytics page load does not fan out a
+  // burst of Prisma engine tasks and compete with normal site traffic.
+  const summary = await getAnalyticsSummary();
+  const dailyVisitorCounts = await getDailyVisitorCounts(days);
+  const dailyPageViewCounts = await getDailyPageViewCounts(days);
+  const localeBreakdown = await getLocaleBreakdown(days);
+  const topPages = await getTopPages(days, 10);
+  const conversions = await getConversionCounts(days);
 
   const statRows: Array<{ label: string; value: number }> = [
     { label: t('totalVisitors'), value: summary.totalVisitors },

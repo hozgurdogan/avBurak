@@ -41,23 +41,13 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
   const weekAgo = daysAgo(6);
   const monthAgo = daysAgo(29);
 
-  const [
-    totalVisitors,
-    newVisitorsToday,
-    newVisitorsThisWeek,
-    newVisitorsThisMonth,
-    pageViewsToday,
-    pageViewsThisWeek,
-    pageViewsThisMonth,
-  ] = await Promise.all([
-    prisma.visitor.count(),
-    prisma.visitor.count({ where: { firstSeenAt: { gte: today } } }),
-    prisma.visitor.count({ where: { firstSeenAt: { gte: weekAgo } } }),
-    prisma.visitor.count({ where: { firstSeenAt: { gte: monthAgo } } }),
-    prisma.pageView.count({ where: { createdAt: { gte: today } } }),
-    prisma.pageView.count({ where: { createdAt: { gte: weekAgo } } }),
-    prisma.pageView.count({ where: { createdAt: { gte: monthAgo } } }),
-  ]);
+  const totalVisitors = await prisma.visitor.count();
+  const newVisitorsToday = await prisma.visitor.count({ where: { firstSeenAt: { gte: today } } });
+  const newVisitorsThisWeek = await prisma.visitor.count({ where: { firstSeenAt: { gte: weekAgo } } });
+  const newVisitorsThisMonth = await prisma.visitor.count({ where: { firstSeenAt: { gte: monthAgo } } });
+  const pageViewsToday = await prisma.pageView.count({ where: { createdAt: { gte: today } } });
+  const pageViewsThisWeek = await prisma.pageView.count({ where: { createdAt: { gte: weekAgo } } });
+  const pageViewsThisMonth = await prisma.pageView.count({ where: { createdAt: { gte: monthAgo } } });
 
   return {
     totalVisitors,
