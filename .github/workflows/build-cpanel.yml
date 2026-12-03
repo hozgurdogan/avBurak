@@ -16,46 +16,33 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: node:20-bullseye
     steps:
-      - name: Install Git for checkout and push
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends git ca-certificates
-          rm -rf /var/lib/apt/lists/*
-
       - name: Check out deployment branch
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Install dependencies
-        env:
-          DATABASE_URL: mysql://build:build@127.0.0.1:3306/build
-          PRISMA_CLI_QUERY_ENGINE_TYPE: library
-          PRISMA_CLIENT_ENGINE_TYPE: library
-          RAYON_NUM_THREADS: 1
-          UV_THREADPOOL_SIZE: 1
-        run: |
-          node --version
-          openssl version
-          npm ci --no-audit --no-fund
-
       - name: Build for cPanel
-        env:
-          DATABASE_URL: mysql://build:build@127.0.0.1:3306/build
-          AUTH_SECRET: build-only-placeholder-not-for-runtime
-          NEXT_PUBLIC_SITE_URL: https://burakugurozturk.av.tr
-          PRISMA_CLI_QUERY_ENGINE_TYPE: library
-          PRISMA_CLIENT_ENGINE_TYPE: library
-          RAYON_NUM_THREADS: 1
-          UV_THREADPOOL_SIZE: 1
-          NODE_OPTIONS: --max-old-space-size=4096
         run: |
-          npm run build
-          test -s .next/BUILD_ID
-          printf 'Built Next.js ID: '
-          cat .next/BUILD_ID
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            -e DATABASE_URL=mysql://build:build@127.0.0.1:3306/build \
+            -e AUTH_SECRET=build-only-placeholder-not-for-runtime \
+            -e NEXT_PUBLIC_SITE_URL=https://burakugurozturk.av.tr \
+            -e PRISMA_CLI_QUERY_ENGINE_TYPE=library \
+            -e PRISMA_CLIENT_ENGINE_TYPE=library \
+            -e RAYON_NUM_THREADS=1 \
+            -e UV_THREADPOOL_SIZE=1 \
+            -e NODE_OPTIONS=--max-old-space-size=4096 \
+            node:20-bullseye sh -c '
+              node --version &&
+              openssl version | grep -E "^OpenSSL 1\\.1\\." &&
+              npm ci --no-audit --no-fund &&
+              npm run build &&
+              test -s .next/BUILD_ID &&
+              printf "Built Next.js ID: " && cat .next/BUILD_ID
+            '
 
       - name: Commit build output to deployment branch
         env:
