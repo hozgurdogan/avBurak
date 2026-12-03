@@ -73,8 +73,9 @@ const nextConfig: NextConfig = {
   // against a regular `next build` output, not a self-contained Docker
   // bundle. See the README section "Deployment".
   reactStrictMode: true,
-  // Emit complete metadata in <head> for every client, including dynamic guides.
-  htmlLimitedBots: /.*/,
+  // Keep Next.js's default HTML-limited bot detection. Matching every user
+  // agent here disables streaming metadata for ordinary visitors too, making
+  // dynamic pages wait for all metadata before sending their first HTML.
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
   compress: true,

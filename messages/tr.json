@@ -1144,6 +1144,8 @@
       "delete": "Makaleyi Sil",
       "deleteConfirm": "Bu makale kalıcı olarak silinecek. Bu işlem geri alınamaz. Devam edilsin mi?",
       "errorGeneric": "Kaydedilemedi. Lütfen daha sonra tekrar deneyin.",
+      "errorNotFound": "Makale bulunamadı; listeyi yenileyip tekrar deneyin.",
+      "saved": "Değişiklikler kaydedildi.",
       "errorValidation": "Lütfen formu eksiksiz ve doğru şekilde doldurun.",
       "errorTooShort": "Bu alan çok kısa.",
       "errorTooLong": "Bu alan çok uzun.",

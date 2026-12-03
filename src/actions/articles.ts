@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
@@ -25,8 +25,8 @@ async function requireAdmin() {
 }
 
 export type ArticleFormState = {
-  status: 'idle' | 'error';
-  errorCode?: 'validation' | 'slug-taken' | 'generic' | 'translation-conflict';
+  status: 'idle' | 'error' | 'success';
+  errorCode?: 'validation' | 'slug-taken' | 'generic' | 'translation-conflict' | 'not-found';
   fieldErrors?: Partial<Record<'title' | 'slug' | 'summary' | 'contentMd', string>>;
 };
 
@@ -99,6 +99,7 @@ export async function applySeoArticleAppendices(
     revalidatePath('/[locale]/makaleler/[slug]', 'page');
     revalidatePath('/[locale]/makaleler', 'page');
     revalidatePath('/sitemap.xml');
+    revalidateTag('public-articles');
     return { status: 'success', ...result };
   } catch (error) {
     return {
@@ -186,6 +187,7 @@ export async function prepareEditorialCategories(
     revalidatePath('/[locale]/calisma-alanlari/[slug]', 'page');
     revalidatePath('/[locale]/bolgeler/[slug]', 'page');
     revalidatePath('/sitemap.xml');
+    revalidateTag('public-articles');
 
     return { status: 'success', updatedArticles };
   } catch (error) {
@@ -290,6 +292,7 @@ export async function createArticle(
   // inside the try block above, or this would (incorrectly) report the
   // navigation itself as a failed save.
   revalidatePath('/[locale]/admin/panel/makaleler', 'page');
+  revalidateTag('public-articles');
   redirect(`/admin/panel/makaleler/${articleId}`);
 }
 
@@ -308,40 +311,63 @@ export async function updateArticle(
   const readMinutes = readingTimeMinutes(data.contentMd, isLocale(data.locale) ? data.locale : 'tr');
 
   try {
-    const existing = await prisma.article.findUnique({ where: { id }, select: { publishedAt: true } });
+    const existing = await prisma.article.findUnique({
+      where: { id },
+      select: { publishedAt: true, categories: { select: { categoryId: true } } },
+    });
+    if (!existing) return { status: 'error', errorCode: 'not-found' };
     const now = new Date();
-    const publishedAt = data.status === 'PUBLISHED' && !existing?.publishedAt ? now : existing?.publishedAt;
+    const publishedAt = data.status === 'PUBLISHED' && !existing.publishedAt ? now : existing.publishedAt;
+    const currentCategoryIds = existing.categories.map(({ categoryId }) => categoryId).sort();
+    const nextCategoryIds = [...data.categoryIds].sort();
+    const categoriesChanged =
+      currentCategoryIds.length !== nextCategoryIds.length ||
+      currentCategoryIds.some((categoryId, index) => categoryId !== nextCategoryIds[index]);
+    const articleData = {
+      slug: data.slug,
+      title: data.title,
+      summary: data.summary,
+      contentMd: data.contentMd,
+      status: data.status,
+      readMinutes,
+      publishedAt,
+      updatedAt: articleModifiedAt(publishedAt ?? null, now),
+    };
 
-    await prisma.$transaction([
-      prisma.articleCategory.deleteMany({ where: { articleId: id } }),
-      prisma.article.update({
-        where: { id },
-        data: {
-          slug: data.slug,
-          title: data.title,
-          summary: data.summary,
-          contentMd: data.contentMd,
-          status: data.status,
-          readMinutes,
-          // A first publish stamps the date; re-saving an already-published
-          // or still-draft article never moves it.
-          publishedAt,
-          updatedAt: articleModifiedAt(publishedAt ?? null, now),
-          categories: { create: data.categoryIds.map((categoryId) => ({ categoryId })) },
-        },
-      }),
-    ]);
+    if (categoriesChanged) {
+      await prisma.$transaction(async (tx) => {
+        await tx.article.update({ where: { id }, data: articleData });
+        await tx.articleCategory.deleteMany({ where: { articleId: id } });
+        if (nextCategoryIds.length > 0) {
+          await tx.articleCategory.createMany({
+            data: nextCategoryIds.map((categoryId) => ({ articleId: id, categoryId })),
+          });
+        }
+      });
+    } else {
+      await prisma.article.update({ where: { id }, data: articleData });
+    }
 
     revalidatePath('/[locale]/admin/panel/makaleler', 'page');
     revalidatePath('/[locale]/admin/panel/makaleler/[id]', 'page');
+    revalidatePath('/[locale]/makaleler', 'page');
+    revalidatePath('/[locale]/makaleler/[slug]', 'page');
+    revalidatePath('/[locale]', 'page');
+    revalidatePath('/sitemap.xml');
+    revalidateTag('public-articles');
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
       return { status: 'error', errorCode: 'slug-taken', fieldErrors: { slug: 'slug_taken' } };
     }
+    console.error('[admin:updateArticle] update failed', {
+      articleId: id,
+      errorName: error instanceof Error ? error.name : 'UnknownError',
+      prismaCode: error instanceof Prisma.PrismaClientKnownRequestError ? error.code : undefined,
+    });
     return { status: 'error', errorCode: 'generic' };
   }
 
-  redirect('/admin/panel/makaleler');
+  return { status: 'success' };
 }
 
 /**
@@ -365,5 +391,6 @@ export async function deleteArticle(id: string): Promise<void> {
   }
 
   revalidatePath('/[locale]/admin/panel/makaleler', 'page');
+  revalidateTag('public-articles');
   redirect('/admin/panel/makaleler');
 }

@@ -1,4 +1,5 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import { prisma } from '@/lib/prisma';
 import { isLocale, type Locale } from '@/i18n/locales';
 import { articleEditorial } from '@/content/article-editorial';
@@ -99,7 +100,31 @@ function toCard(row: RawCard, locale: Locale): ArticleCard {
   };
 }
 
-export async function getLatestArticles(locale: Locale, take = 3): Promise<ArticleCard[]> {
+// The Next.js Data Cache stores values as JSON. Restore Date instances after
+// cache reads because public article views pass these values to Intl formatters.
+function restoreCardDate(article: ArticleCard): ArticleCard {
+  const publishedAt = article.publishedAt;
+  return {
+    ...article,
+    publishedAt:
+      publishedAt && !(publishedAt instanceof Date)
+        ? new Date(publishedAt as unknown as string)
+        : publishedAt,
+  };
+}
+
+function restoreDetailDates(article: ArticleDetail): ArticleDetail {
+  return {
+    ...article,
+    publishedAt: restoreCardDate(article).publishedAt,
+    updatedAt:
+      article.updatedAt instanceof Date
+        ? article.updatedAt
+        : new Date(article.updatedAt as unknown as string),
+  };
+}
+
+const getLatestArticlesCached = unstable_cache(async (locale: Locale, take: number): Promise<ArticleCard[]> => {
   const rows = await prisma.article.findMany({
     where: { locale, status: 'PUBLISHED' },
     orderBy: { publishedAt: 'desc' },
@@ -108,6 +133,10 @@ export async function getLatestArticles(locale: Locale, take = 3): Promise<Artic
   });
 
   return rows.map((row) => toCard(row, locale));
+}, ['public-articles-latest-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getLatestArticles(locale: Locale, take = 3): Promise<ArticleCard[]> {
+  return (await getLatestArticlesCached(locale, take)).map(restoreCardDate);
 }
 
 export type ArticlesQuery = {
@@ -125,17 +154,17 @@ export type ArticlesResult = {
   totalPages: number;
 };
 
-/** Paginated, optionally category- and keyword-filtered article list. */
-export async function getArticles(locale: Locale, opts: ArticlesQuery = {}): Promise<ArticlesResult> {
-  const page = Math.max(1, opts.page ?? 1);
-  const pageSize = opts.pageSize ?? 9;
-  const q = opts.q?.trim();
-
+/** Paginated article list without a free-text query; cacheable by its finite filters. */
+const getArticlesCached = unstable_cache(async (
+  locale: Locale,
+  category: string | undefined,
+  page: number,
+  pageSize: number,
+): Promise<ArticlesResult> => {
   const where = {
     locale,
     status: 'PUBLISHED',
-    ...(opts.category ? { categories: { some: { category: { slug: opts.category } } } } : {}),
-    ...(q ? { OR: [{ title: { contains: q } }, { summary: { contains: q } }] } : {}),
+    ...(category ? { categories: { some: { category: { slug: category } } } } : {}),
   };
 
   const [rows, total] = await Promise.all([
@@ -156,9 +185,47 @@ export async function getArticles(locale: Locale, opts: ArticlesQuery = {}): Pro
     pageSize,
     totalPages: Math.max(1, Math.ceil(total / pageSize)),
   };
+}, ['public-article-index-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+/** Paginated, optionally category- and keyword-filtered article list. */
+export async function getArticles(locale: Locale, opts: ArticlesQuery = {}): Promise<ArticlesResult> {
+  const page = Math.max(1, opts.page ?? 1);
+  const pageSize = opts.pageSize ?? 9;
+  const q = opts.q?.trim();
+
+  // Search terms are unbounded user input, so keep those requests uncached
+  // instead of creating arbitrary persistent cache entries.
+  if (!q) {
+    const result = await getArticlesCached(locale, opts.category, page, pageSize);
+    return { ...result, items: result.items.map(restoreCardDate) };
+  }
+
+  const where = {
+    locale,
+    status: 'PUBLISHED',
+    ...(opts.category ? { categories: { some: { category: { slug: opts.category } } } } : {}),
+    OR: [{ title: { contains: q } }, { summary: { contains: q } }],
+  };
+  const [rows, total] = await Promise.all([
+    prisma.article.findMany({
+      where,
+      orderBy: { publishedAt: 'desc' },
+      skip: (page - 1) * pageSize,
+      take: pageSize,
+      select: cardSelect,
+    }),
+    prisma.article.count({ where }),
+  ]);
+  return {
+    items: rows.map((row) => toCard(row, locale)),
+    total,
+    page,
+    pageSize,
+    totalPages: Math.max(1, Math.ceil(total / pageSize)),
+  };
 }
 
-export async function getArticleBySlug(locale: Locale, slug: string): Promise<ArticleDetail | null> {
+const getArticleBySlugCached = unstable_cache(async (locale: Locale, slug: string): Promise<ArticleDetail | null> => {
   const row: RawDetail | null = await prisma.article.findFirst({
     where: { locale, slug, status: 'PUBLISHED' },
     select: detailSelect,
@@ -174,10 +241,15 @@ export async function getArticleBySlug(locale: Locale, slug: string): Promise<Ar
     groupId: row.groupId,
     updatedAt: row.updatedAt,
   };
+}, ['public-article-detail-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getArticleBySlug(locale: Locale, slug: string): Promise<ArticleDetail | null> {
+  const article = await getArticleBySlugCached(locale, slug);
+  return article ? restoreDetailDates(article) : null;
 }
 
 /** Slug per locale for the sibling renderings of the same article, for hreflang. */
-export async function getArticleAlternates(groupId: string): Promise<Partial<Record<Locale, string>>> {
+const getArticleAlternatesCached = unstable_cache(async (groupId: string): Promise<Partial<Record<Locale, string>>> => {
   const rows = await prisma.article.findMany({
     where: { groupId, status: 'PUBLISHED' },
     select: { locale: true, slug: true },
@@ -188,13 +260,17 @@ export async function getArticleAlternates(groupId: string): Promise<Partial<Rec
     if (isLocale(row.locale)) result[row.locale] = row.slug;
   }
   return result;
+}, ['public-article-alternates-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getArticleAlternates(groupId: string): Promise<Partial<Record<Locale, string>>> {
+  return getArticleAlternatesCached(groupId);
 }
 
-export async function getArticlesByCategory(
+const getArticlesByCategoryCached = unstable_cache(async (
   locale: Locale,
   categorySlug: string,
-  take = 3,
-): Promise<ArticleCard[]> {
+  take: number,
+): Promise<ArticleCard[]> => {
   const rows = await prisma.article.findMany({
     where: { locale, status: 'PUBLISHED', categories: { some: { category: { slug: categorySlug } } } },
     orderBy: { publishedAt: 'desc' },
@@ -202,12 +278,24 @@ export async function getArticlesByCategory(
     select: cardSelect,
   });
   return rows.map((row) => toCard(row, locale));
+}, ['public-articles-by-category-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getArticlesByCategory(
+  locale: Locale,
+  categorySlug: string,
+  take = 3,
+): Promise<ArticleCard[]> {
+  return (await getArticlesByCategoryCached(locale, categorySlug, take)).map(restoreCardDate);
 }
 
 export type RegionArticle = ArticleCard & { referenceSlug?: string };
 
 /** Only published translations of the curated articles are linked; no guessed EN/AR slugs. */
-export async function getRegionArticles(locale: Locale, preferredSlugs: readonly string[], take = 5): Promise<RegionArticle[]> {
+const getRegionArticlesCached = unstable_cache(async (
+  locale: Locale,
+  preferredSlugs: string[],
+  take: number,
+): Promise<RegionArticle[]> => {
   const originals = await prisma.article.findMany({
     where: { locale: 'tr', status: 'PUBLISHED', slug: { in: [...preferredSlugs] } },
     select: { groupId: true, slug: true },
@@ -220,15 +308,19 @@ export async function getRegionArticles(locale: Locale, preferredSlugs: readonly
   return rows.map((row) => ({ ...toCard(row, locale), referenceSlug: originals.find((article) => article.groupId === row.groupId)?.slug }))
     .sort((a, b) => preferredSlugs.indexOf(a.referenceSlug ?? '') - preferredSlugs.indexOf(b.referenceSlug ?? ''))
     .slice(0, take);
+}, ['public-region-articles-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getRegionArticles(locale: Locale, preferredSlugs: readonly string[], take = 5): Promise<RegionArticle[]> {
+  return (await getRegionArticlesCached(locale, [...preferredSlugs], take)).map(restoreCardDate);
 }
 
 /** Other published articles sharing at least one category, for "related articles". */
-export async function getRelatedArticles(
+const getRelatedArticlesCached = unstable_cache(async (
   locale: Locale,
   categorySlugs: string[],
   excludeId: string,
-  take = 3,
-): Promise<ArticleCard[]> {
+  take: number,
+): Promise<ArticleCard[]> => {
   if (categorySlugs.length === 0) return [];
 
   const rows = await prisma.article.findMany({
@@ -243,11 +335,21 @@ export async function getRelatedArticles(
     select: cardSelect,
   });
   return rows.map((row) => toCard(row, locale));
+}, ['public-related-articles-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getRelatedArticles(
+  locale: Locale,
+  categorySlugs: string[],
+  excludeId: string,
+  take = 3,
+): Promise<ArticleCard[]> {
+  if (categorySlugs.length === 0) return [];
+  return (await getRelatedArticlesCached(locale, categorySlugs, excludeId, take)).map(restoreCardDate);
 }
 
 export type CategoryOption = { slug: string; name: string };
 
-export async function getCategories(locale: Locale): Promise<CategoryOption[]> {
+const getCategoriesCached = unstable_cache(async (locale: Locale): Promise<CategoryOption[]> => {
   const rows = await prisma.category.findMany({
     orderBy: { position: 'asc' },
     select: { slug: true, translations: { select: { locale: true, name: true } } },
@@ -257,4 +359,8 @@ export async function getCategories(locale: Locale): Promise<CategoryOption[]> {
     slug: row.slug,
     name: row.translations.find((tr) => tr.locale === locale)?.name ?? row.slug,
   }));
+}, ['public-article-categories-v1'], { revalidate: 120, tags: ['public-articles'] });
+
+export async function getCategories(locale: Locale): Promise<CategoryOption[]> {
+  return getCategoriesCached(locale);
 }

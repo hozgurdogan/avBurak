@@ -1140,6 +1140,8 @@
       "delete": "Delete Article",
       "deleteConfirm": "This article will be permanently deleted. This cannot be undone. Continue?",
       "errorGeneric": "Could not save. Please try again later.",
+      "errorNotFound": "Article not found. Refresh the list and try again.",
+      "saved": "Changes saved.",
       "errorValidation": "Please fill in the form completely and correctly.",
       "errorTooShort": "This field is too short.",
       "errorTooLong": "This field is too long.",
